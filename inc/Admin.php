@@ -40,6 +40,7 @@ class Admin {
 		add_filter( 'themeisle_sdk_blackfriday_data', array( $this, 'add_black_friday_data' ) );
 		add_filter( 'raft_ai_connect_metadata', array( $this, 'get_ai_connect_metadata' ) );
 		add_filter( 'raft_support_hub_metadata', array( $this, 'get_support_hub_metadata' ) );
+		add_action( 'admin_print_footer_scripts', array( $this, 'hide_support_hub_launcher' ), 1 );
 	}
 
 	/**
@@ -486,5 +487,24 @@ class Admin {
 				),
 			),
 		);
+	}
+
+	/**
+	 * Hide the Support Hub Help button on the Dashboard and Themes screens.
+	 *
+	 * The theme fires themeisle_internal_page there for its survey and AI Connect notice, which also
+	 * makes the SDK show its Help button. Those are core WordPress screens, not the theme's own, so the
+	 * SDK script that draws the button is dropped there. The theme-switch feedback still offers to
+	 * contact support. The handle is the one the SDK registers for the Support Hub.
+	 *
+	 * @return void
+	 */
+	public function hide_support_hub_launcher() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'themes' ), true ) ) {
+			return;
+		}
+		wp_dequeue_script( 'themeisle-sdk-support-hub' );
+		wp_dequeue_style( 'themeisle-sdk-support-hub' );
 	}
 }
