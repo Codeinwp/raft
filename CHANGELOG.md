@@ -1,3 +1,8 @@
+##### [Version 1.1.19](https://github.com/Codeinwp/raft/compare/v1.1.18...v1.1.19) (2026-12-14)
+
+- Fixed the FSE Design Pack notice not showing after inserting patterns.
+- Updated dependencies
+
 ##### [Version 1.1.18](https://github.com/Codeinwp/raft/compare/v1.1.17...v1.1.18) (2026-11-30)
 
 - Added a Help panel to make it easier to contact support and find answers
